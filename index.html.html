@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Aya 💌</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to bottom, #1a1a1a, #000);
+    color: white;
+    font-family: 'Courier New', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    max-width: 600px;
+    padding: 20px;
+}
+
+.photo {
+    width: 220px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 0 30px pink;
+}
+
+#text {
+    font-size: 18px;
+    white-space: pre-line;
+    min-height: 200px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 20px;
+    background-color: pink;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+#ending {
+    font-size: 30px;
+    margin-top: 30px;
+    opacity: 0;
+    transition: opacity 3s ease;
+}
+
+/* HEART STYLE */
+.heart {
+    position: fixed;
+    top: -10px;
+    color: pink;
+    font-size: 22px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <img class="photo" src="https://media.giphy.com/media/2GDHOfqcmYIX6/giphy.gif">
+
+    <div id="text"></div>
+
+    <div id="ending">✨ The End ✨</div>
+
+    <button onclick="startFilm()">Mulai 🎬</button>
+
+</div>
+
+<!-- AUDIO FIX -->
+<audio id="bgMusic" loop>
+    <source src="./komang.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const message = `haloo aya kurcacii, happy valentine pendekk semoga cepet sembuh!
+jangan lupa obatnya diminum, istirahat yang cukup jangan tidur kemaleman,
+jaga pola makan, jangan hujan hujanan!
+milea aja hujan hujanan besoknya sakit, kamu jangan yaa.
+
+milea bandel kalo kamu kan... apa ya kira kira??
+
+aku gatau ini aku orang pertama yg ucapin kamu kayak gini atau ada yang lain,
+intinya aku ikhlas ucapin ini ke kamu.
+
+ini pertama kali aku coding bukan buat tugas sekolah, jadi kalo lagunya ga kedengeran maaf yaa, aku udah berusaha semaksimal yang aku bisa :))
+
+Happy Valentine pendekkk!!! ❤️`;
+
+let i = 0;
+let heartInterval;
+
+/* TYPEWRITER */
+function typeWriter() {
+    if (i < message.length) {
+        document.getElementById("text").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeWriter, 40);
+    } else {
+        setTimeout(() => {
+            document.getElementById("ending").style.opacity = "1";
+            clearInterval(heartInterval);
+            heartInterval = setInterval(createHeart, 80);
+        }, 1000);
+    }
+}
+
+/* CREATE HEART */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+/* START */
+function startFilm() {
+    const music = document.getElementById("bgMusic");
+
+    music.currentTime = 0;
+    music.volume = 1;
+    music.play();
+
+    document.querySelector("button").style.display = "none";
+    typeWriter();
+
+    heartInterval = setInterval(createHeart, 300);
+}
+
+</script>
+
+</body>
+</html>
